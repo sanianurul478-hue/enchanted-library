@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angsa Bertelur Emas | Enchanted Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: #eee5d0;
+    font-family: 'Cormorant Garamond', serif;
+    background:
+        linear-gradient(rgba(18,24,17,0.82), rgba(18,24,17,0.93)),
+        url('halaman utama.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* PARTIKEL */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #d6b56c;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #d6b56c;
+    animation: terbang 7s infinite ease-in-out;
+    opacity: 0.5;
+}
+
+@keyframes terbang {
+    0%,100% {
+        transform: translateY(0);
+        opacity: 0.2;
+    }
+    50% {
+        transform: translateY(-40px);
+        opacity: 0.8;
+    }
+}
+
+/* HEADER */
+
+header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 35px 20px 10px;
+}
+
+.label {
+    color: #c5a66a;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 500;
+    color: #e4c887;
+    margin: 12px 0;
+    text-shadow: 0 0 20px rgba(200,165,100,0.15);
+}
+
+.subtitle {
+    color: #c9c1ae;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.ornamen {
+    color: #b99a5b;
+    margin-top: 20px;
+    letter-spacing: 8px;
+}
+
+/* BUKU */
+
+.container {
+    width: min(900px, 92%);
+    margin: 35px auto;
+    position: relative;
+    z-index: 2;
+}
+
+.book {
+    padding: 35px;
+    background: rgba(29,34,24,0.88);
+    border: 1px solid rgba(193,157,91,0.5);
+    border-radius: 8px;
+    box-shadow:
+        0 0 30px rgba(0,0,0,0.35),
+        inset 0 0 30px rgba(190,150,80,0.04);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* NOMOR BAB */
+
+.nomor {
+    color: #c4a46a;
+    letter-spacing: 4px;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+/* JUDUL BAB */
+
+.judul {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 500;
+    text-align: center;
+    color: #e4cf9c;
+    margin-bottom: 25px;
+}
+
+/* GAMBAR */
+
+.ilustrasi {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    display: block;
+    background: rgba(10,18,15,0.5);
+    border: 1px solid rgba(194,159,95,0.4);
+    border-radius: 5px;
+    margin: 0 auto 28px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* TEKS */
+
+.teks {
+    max-width: 720px;
+    margin: auto;
+    font-size: 24px;
+    line-height: 1.9;
+    text-align: justify;
+    color: #e1d8c5;
+}
+
+.teks p {
+    margin-bottom: 18px;
+}
+
+.moral {
+    text-align: center;
+    font-size: 23px;
+    color: #e2c789;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+/* NAVIGASI */
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+button {
+    padding: 12px 25px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: #e2c789;
+    background: rgba(40,46,32,0.8);
+    border: 1px solid #a88a51;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background: #a88a51;
+    color: #102017;
+    box-shadow: 0 0 18px rgba(200,165,100,0.2);
+}
+
+button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#counter {
+    color: #bca574;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+/* KEMBALI */
+
+.kembali {
+    display: block;
+    text-align: center;
+    margin: 30px auto;
+    color: #c5a66a;
+    text-decoration: none;
+    font-size: 19px;
+    transition: 0.3s;
+}
+
+.kembali:hover {
+    color: #f0d69b;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #9b917e;
+    font-size: 16px;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 2;
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 600px) {
+    .book {
+        padding: 20px;
+    }
+
+    .judul {
+        font-size: 27px;
+    }
+
+    .teks {
+        font-size: 21px;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    button {
+        padding: 10px 17px;
+    }
+}
+
+/* =========================================
+   ANIMASI ENCHANTED LIBRARY
+========================================= */
+
+/* ANIMASI HEADER */
+
+@keyframes pembukaHeader {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+/* ANIMASI BUKU */
+
+@keyframes pembukaBuku {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.96);
+        filter: blur(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* HALAMAN MASUK DARI KANAN */
+
+@keyframes masukHalaman {
+    from {
+        opacity: 0;
+        transform: translateX(35px) scale(.98);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* HALAMAN MASUK DARI KIRI */
+
+@keyframes masukHalamanKiri {
+    from {
+        opacity: 0;
+        transform: translateX(-35px) scale(.98);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* GAMBAR */
+
+@keyframes gambarMuncul {
+    from {
+        opacity: 0;
+        transform: scale(.94);
+        filter: brightness(.65);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* TEKS */
+
+@keyframes teksMuncul {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CAHAYA JUDUL */
+
+@keyframes cahayaJudul {
+    0%,100% {
+        text-shadow: 0 0 15px rgba(200,165,100,.15);
+    }
+    50% {
+        text-shadow:
+            0 0 25px rgba(200,165,100,.45),
+            0 0 45px rgba(200,165,100,.15);
+    }
+}
+
+/* ORNAMEN */
+
+@keyframes garisCahaya {
+    from {
+        opacity: .3;
+        transform: scaleX(.5);
+    }
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+/* HEADER ANIMASI */
+
+header .label,
+header h1,
+header .subtitle,
+header .ornamen {
+    animation: pembukaHeader 1.2s ease both;
+}
+
+header h1 {
+    animation:
+        pembukaHeader 1.2s ease both,
+        cahayaJudul 4s ease-in-out 1.5s infinite;
+}
+
+header .subtitle {
+    animation-delay: .35s;
+}
+
+header .ornamen {
+    animation: garisCahaya 1.4s ease .7s both;
+}
+
+/* BUKU MUNCUL */
+
+.book {
+    animation: pembukaBuku 1.2s ease-out .4s both;
+    transition: box-shadow .5s ease;
+}
+
+.book:hover {
+    box-shadow:
+        0 0 35px rgba(0,0,0,.4),
+        0 0 18px rgba(193,157,91,.08),
+        inset 0 0 30px rgba(190,150,80,.05);
+}
+
+/* TRANSISI HALAMAN */
+
+.page.active {
+    display: block;
+    animation: masukHalaman .65s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.page.active.arah-kiri {
+    animation: masukHalamanKiri .65s cubic-bezier(.2,.7,.2,1) both;
+}
+
+/* GAMBAR MUNCUL */
+
+.page.active .ilustrasi {
+    animation: gambarMuncul 1s ease .15s both;
+}
+
+/* TEKS MUNCUL */
+
+.page.active .teks,
+.page.active .moral {
+    animation: teksMuncul .8s ease .35s both;
+}
+
+/* NOMOR BAB */
+
+.page.active .nomor {
+    animation: teksMuncul .6s ease both;
+}
+
+/* JUDUL BAB */
+
+.page.active .judul {
+    animation: teksMuncul .8s ease .1s both;
+}
+
+/* TOMBOL */
+
+button {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        color .3s ease,
+        box-shadow .3s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+button:active:not(:disabled) {
+    transform: scale(.96);
+}
+
+/* LINK KEMBALI */
+
+.kembali {
+    transition:
+        transform .3s ease,
+        color .3s ease,
+        text-shadow .3s ease;
+}
+
+.kembali:hover {
+    transform: translateY(-3px);
+    text-shadow: 0 0 12px rgba(200,165,100,.5);
+}
+
+/* ANIMASI REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    header .label,
+    header h1,
+    header .subtitle,
+    header .ornamen,
+    .book,
+    .page.active,
+    .page.active .ilustrasi,
+    .page.active .teks,
+    .page.active .moral,
+    .page.active .nomor,
+    .page.active .judul {
+        animation: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<header>
+    <div class="label">Enchanted Library</div>
+
+    <h1>Angsa Bertelur Emas</h1>
+
+    <div class="subtitle">
+        Sebuah kisah tentang keserakahan dan rasa syukur
+    </div>
+
+    <div class="ornamen">✦ ───── ❦ ───── ✦</div>
+</header>
+
+<div class="container">
+
+    <div class="book">
+
+        <!-- HALAMAN 1 -->
+
+        <section class="page active">
+            <div class="nomor">BAB I · 01</div>
+            <h2 class="judul">Petani yang Sederhana</h2>
+
+            <img src="angsa1.jpg"
+            class="ilustrasi"
+            alt="Petani dan angsa di sebuah rumah pedesaan">
+
+            <div class="teks">
+                <p>
+                Pada suatu masa, hiduplah seorang petani
+                sederhana bersama istrinya. Mereka memiliki
+                seekor angsa yang dipelihara dengan baik
+                di halaman rumah mereka.
+                </p>
+
+                <p>
+                Kehidupan mereka tidak mewah, tetapi
+                mereka menjalani hari-hari dengan tenang
+                dan berharap hasil kerja mereka cukup
+                untuk memenuhi kebutuhan.
+                </p>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2 -->
+
+        <section class="page">
+            <div class="nomor">BAB II · 02</div>
+            <h2 class="judul">Telur yang Berkilau</h2>
+
+            <img src="angsa2.jpg"
+            class="ilustrasi"
+            alt="Angsa dengan telur emas di sarangnya">
+
+            <div class="teks">
+                <p>
+                Suatu pagi, ketika hendak memberi makan
+                angsanya, petani menemukan sebuah telur
+                yang berkilau di dalam sarang.
+                </p>
+
+                <p>
+                Ia terkejut ketika menyadari bahwa telur
+                tersebut terbuat dari emas. Petani segera
+                membawa telur itu untuk memastikan
+                bahwa penemuannya benar.
+                </p>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3 -->
+
+        <section class="page">
+            <div class="nomor">BAB III · 03</div>
+            <h2 class="judul">Keajaiban Setiap Hari</h2>
+
+            <img src="angsa3.jpg"
+            class="ilustrasi"
+            alt="Petani memegang telur emas">
+
+            <div class="teks">
+                <p>
+                Sejak hari itu, angsa mereka selalu
+                menghasilkan satu telur emas setiap pagi.
+                Petani dan istrinya menjual telur tersebut
+                dan kehidupan mereka perlahan menjadi lebih baik.
+                </p>
+
+                <p>
+                Mereka dapat membeli makanan yang lebih baik,
+                memperbaiki rumah, dan menyimpan sebagian
+                hasil penjualan untuk masa depan.
+                </p>
+            </div>
+        </section>
+
+        <!-- HALAMAN 4 -->
+
+        <section class="page">
+            <div class="nomor">BAB IV · 04</div>
+            <h2 class="judul">Keinginan yang Tak Berujung</h2>
+
+            <img src="angsa4.jpg"
+            class="ilustrasi"
+            alt="Petani memikirkan kekayaan dan angsa">
+
+            <div class="teks">
+                <p>
+                Namun, semakin banyak kekayaan yang mereka
+                miliki, petani mulai merasa tidak sabar.
+                Ia tidak ingin menunggu satu telur emas
+                setiap hari lagi.
+                </p>
+
+                <p>
+                Ia berpikir bahwa mungkin di dalam angsa
+                terdapat banyak emas yang dapat membuatnya
+                kaya sekaligus. Keinginan itu membuatnya
+                lupa untuk bersyukur atas apa yang sudah ada.
+                </p>
+            </div>
+        </section>
+
+        <!-- HALAMAN 5 -->
+
+        <section class="page">
+            <div class="nomor">BAB V · 05</div>
+            <h2 class="judul">Keserakahan dan Penyesalan</h2>
+
+            <img src="angsa5.jpg"
+            class="ilustrasi"
+            alt="Petani menyesal di dekat sarang angsa">
+
+            <div class="teks">
+                <p>
+                Karena terburu-buru ingin mendapatkan
+                kekayaan yang lebih besar, petani membuat
+                keputusan yang tidak bijaksana.
+                </p>
+
+                <p>
+                Ia akhirnya kehilangan angsa yang selama ini
+                memberinya telur emas. Tidak ada lagi
+                telur emas yang dapat ia peroleh setiap pagi.
+                </p>
+
+                <p>
+                Petani pun menyadari bahwa keinginannya
+                yang berlebihan telah membuatnya kehilangan
+                sesuatu yang sangat berharga.
+                </p>
+            </div>
+        </section>
+
+        <!-- HALAMAN 6 -->
+
+        <section class="page">
+            <div class="nomor">AKHIR CERITA · 06</div>
+            <h2 class="judul">Pesan Moral</h2>
+
+            <img src="angsa6.jpg"
+            class="ilustrasi"
+            alt="Angsa di pedesaan pada waktu senja">
+
+            <div class="moral">
+                <p>
+                Keserakahan dapat membuat seseorang
+                kehilangan apa yang telah dimilikinya.
+                </p>
+
+                <p style="margin-top:25px">
+                Hargailah apa yang sudah kamu miliki,
+                bersabarlah dalam memperoleh sesuatu,
+                dan jangan biarkan keinginan berlebihan
+                menghapus rasa syukur.
+                </p>
+            </div>
+        </section>
+
+        <!-- NAVIGASI -->
+
+        <div class="navigation">
+
+            <button id="prev" onclick="ubahHalaman(-1)">
+                ← Sebelumnya
+            </button>
+
+            <span id="counter">1 / 6</span>
+
+            <button id="next" onclick="ubahHalaman(1)">
+                Selanjutnya →
+            </button>
+
+        </div>
+
+    </div>
+
+    <a href="halaman utama.html" class="kembali">
+        ✧ Kembali ✧
+    </a>
+
+</div>
+
+<footer>
+    ✦ ENCHANTED LIBRARY ✦
+</footer>
+
+<script>
+
+/* NAVIGASI ANIMASI */
+
+let halaman = document.querySelectorAll(".page");
+let index = 0;
+let arahTerakhir = 1;
+
+function tampilkanHalaman() {
+
+    halaman.forEach((p, i) => {
+
+        p.classList.remove("active", "arah-kiri");
+
+        if (i === index) {
+
+            p.classList.add("active");
+
+            if (arahTerakhir < 0) {
+                p.classList.add("arah-kiri");
+            }
+
+        }
+
+    });
+
+    document.getElementById("counter").textContent =
+        (index + 1) + " / " + halaman.length;
+
+    document.getElementById("prev").disabled = index === 0;
+
+    document.getElementById("next").textContent =
+        index === halaman.length - 1
+        ? "Selesai ✦"
+        : "Selanjutnya →";
+
+}
+
+function ubahHalaman(arah) {
+
+    arahTerakhir = arah;
+
+    if (index === halaman.length - 1 && arah === 1) {
+        index = 0;
+    } else {
+        index += arah;
+    }
+
+    if (index < 0) {
+        index = 0;
+    }
+
+    if (index >= halaman.length) {
+        index = halaman.length - 1;
+    }
+
+    tampilkanHalaman();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+/* PARTIKEL */
+
+const wadah = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+
+    let partikel = document.createElement("div");
+
+    partikel.className = "particle";
+
+    partikel.style.left = Math.random() * 100 + "%";
+    partikel.style.top = Math.random() * 100 + "%";
+    partikel.style.animationDelay = Math.random() * 7 + "s";
+    partikel.style.animationDuration =
+        (4 + Math.random() * 6) + "s";
+
+    wadah.appendChild(partikel);
+
+}
+
+/* MUSIK LATAR */
+
+const musik = document.getElementById("musikLatar");
+
+musik.volume = 0.4;
+
+window.addEventListener("load", function() {
+    musik.play().catch(function() {
+        console.log("Autoplay diblokir browser.");
+    });
+});
+
+tampilkanHalaman();
+
+</script>
+
+<audio id="musikLatar" autoplay loop>
+    <source src="angsa.m4a" type="audio/mpeg">
+</audio>
+
+</body>
+</html>

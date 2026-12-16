@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelinci dan Kura-Kura | Enchanted Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(12,24,17,0.82), rgba(12,24,17,0.94)),
+        url('halaman utama.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #eee6d5;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+/* PARTIKEL */
+
+#partikel {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.partikel {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #d9bd78;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: terbang 8s linear infinite;
+}
+
+@keyframes terbang {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 55px 20px 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.label {
+    color: #c8a96b;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 15px;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 54px);
+    color: #e2c58a;
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.garis {
+    width: 100px;
+    height: 1px;
+    background: #c8a96b;
+    margin: 20px auto;
+}
+
+header p {
+    font-size: 21px;
+    color: #d6cbb4;
+}
+
+/* BUKU CERITA */
+
+.buku {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.halaman {
+    background: rgba(22,39,29,0.82);
+    border: 1px solid rgba(201,171,112,0.45);
+    border-radius: 12px;
+    padding: 35px 35px 40px;
+    box-shadow:
+        0 15px 50px rgba(0,0,0,0.35),
+        inset 0 0 30px rgba(203,174,113,0.04);
+    backdrop-filter: blur(8px);
+    text-align: center;
+}
+
+.nomor {
+    color: #c9aa70;
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.halaman h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #e2c58a;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.ilustrasi {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    display: block;
+    background: rgba(10,18,15,0.5);
+    border: 1px solid rgba(194,159,95,0.4);
+    border-radius: 5px;
+    margin: 0 auto 28px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.isi {
+    max-width: 650px;
+    margin: auto;
+    font-size: 23px;
+    line-height: 1.8;
+    color: #e4dccb;
+    text-align: justify;
+}
+
+.moral {
+    text-align: center;
+    color: #e2c58a;
+    font-size: 26px;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+/* NAVIGASI */
+
+.navigasi {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 28px;
+    border: 1px solid #c8a96b;
+    background: rgba(24,43,31,0.9);
+    color: #e2c58a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background: #c8a96b;
+    color: #142219;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(201,169,107,0.2);
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#indikator {
+    color: #d5c4a0;
+    font-size: 18px;
+}
+
+/* KEMBALI */
+
+.kembali {
+    text-align: center;
+    margin: 35px 20px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.kembali a {
+    text-decoration: none;
+    color: #c8a96b;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.kembali a:hover {
+    color: #f0dfb3;
+    letter-spacing: 1px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #9f9279;
+    font-size: 17px;
+    border-top: 1px solid rgba(201,171,112,0.15);
+    position: relative;
+    z-index: 1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+    .halaman {
+        padding: 22px 17px 30px;
+    }
+
+    .halaman h2 {
+        font-size: 28px;
+    }
+
+    .isi {
+        font-size: 20px;
+    }
+
+    header p {
+        font-size: 18px;
+    }
+
+    button {
+        padding: 10px 20px;
+    }
+}
+
+/* =================================
+   ANIMASI ENCHANTED LIBRARY
+================================= */
+
+/* HEADER */
+
+@keyframes pembukaHeader {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+/* BUKU */
+
+@keyframes pembukaBuku {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.96);
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* HALAMAN DARI KANAN */
+
+@keyframes masukHalaman {
+    from {
+        opacity: 0;
+        transform: translateX(35px) scale(.98);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* HALAMAN DARI KIRI */
+
+@keyframes masukHalamanKiri {
+    from {
+        opacity: 0;
+        transform: translateX(-35px) scale(.98);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* GAMBAR */
+
+@keyframes gambarMuncul {
+    from {
+        opacity: 0;
+        transform: scale(.94);
+        filter: brightness(.65);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* TEKS */
+
+@keyframes teksMuncul {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CAHAYA JUDUL */
+
+@keyframes cahayaJudul {
+    0%,100% {
+        text-shadow: 0 0 15px rgba(200,165,100,.15);
+    }
+
+    50% {
+        text-shadow:
+            0 0 25px rgba(200,165,100,.45),
+            0 0 45px rgba(200,165,100,.15);
+    }
+}
+
+/* GARIS CAHAYA */
+
+@keyframes garisCahaya {
+    from {
+        opacity: .3;
+        transform: scaleX(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+/* HEADER ANIMASI */
+
+header .label,
+header h1,
+header p,
+header .garis {
+    animation: pembukaHeader 1.2s ease both;
+}
+
+header h1 {
+    animation:
+        pembukaHeader 1.2s ease both,
+        cahayaJudul 4s ease-in-out 1.5s infinite;
+}
+
+header p {
+    animation-delay: .35s;
+}
+
+header .garis {
+    animation: garisCahaya 1.4s ease .7s both;
+}
+
+/* BUKU MUNCUL */
+
+.buku {
+    animation: pembukaBuku 1.2s ease-out .4s both;
+}
+
+.halaman {
+    transition: box-shadow .5s ease;
+}
+
+.halaman:hover {
+    box-shadow:
+        0 15px 50px rgba(0,0,0,.4),
+        0 0 18px rgba(193,157,91,.08),
+        inset 0 0 30px rgba(203,174,113,.05);
+}
+
+/* TRANSISI HALAMAN */
+
+.halaman.animasi-kanan {
+    animation: masukHalaman .65s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.halaman.animasi-kiri {
+    animation: masukHalamanKiri .65s cubic-bezier(.2,.7,.2,1) both;
+}
+
+/* GAMBAR */
+
+.halaman.animasi-kanan .ilustrasi,
+.halaman.animasi-kiri .ilustrasi {
+    animation: gambarMuncul 1s ease .15s both;
+}
+
+/* TEKS */
+
+.halaman.animasi-kanan .isi,
+.halaman.animasi-kiri .isi {
+    animation: teksMuncul .8s ease .35s both;
+}
+
+/* NOMOR */
+
+.halaman.animasi-kanan .nomor,
+.halaman.animasi-kiri .nomor {
+    animation: teksMuncul .6s ease both;
+}
+
+/* JUDUL */
+
+.halaman.animasi-kanan h2,
+.halaman.animasi-kiri h2 {
+    animation: teksMuncul .8s ease .1s both;
+}
+
+/* MORAL */
+
+.halaman.animasi-kanan .moral,
+.halaman.animasi-kiri .moral {
+    animation: teksMuncul .8s ease .45s both;
+}
+
+/* TOMBOL */
+
+button {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        color .3s ease,
+        box-shadow .3s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+button:active:not(:disabled) {
+    transform: scale(.96);
+}
+
+/* LINK KEMBALI */
+
+.kembali a {
+    transition:
+        transform .3s ease,
+        color .3s ease,
+        text-shadow .3s ease;
+}
+
+.kembali a:hover {
+    text-shadow: 0 0 12px rgba(200,165,100,.5);
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    header .label,
+    header h1,
+    header p,
+    header .garis,
+    .buku,
+    .halaman,
+    .halaman .ilustrasi,
+    .halaman .isi,
+    .halaman .moral,
+    .halaman .nomor,
+    .halaman h2 {
+        animation: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="partikel"></div>
+
+<header>
+    <div class="label">Enchanted Library</div>
+    <h1>Kelinci dan Kura-Kura</h1>
+    <div class="garis"></div>
+    <p>Sebuah kisah tentang ketekunan dan kesabaran</p>
+</header>
+
+<main class="buku">
+    <section class="halaman" id="halaman">
+        <div class="nomor" id="nomor"></div>
+        <h2 id="judul"></h2>
+        <img class="ilustrasi" id="gambar" src="" alt="Ilustrasi dongeng Kelinci dan Kura-Kura">
+        <div class="isi" id="isi"></div>
+    </section>
+
+    <div class="navigasi">
+        <button onclick="sebelumnya()">← Sebelumnya</button>
+        <span id="indikator"></span>
+        <button onclick="berikutnya()">Selanjutnya →</button>
+    </div>
+</main>
+
+<div class="kembali">
+    <a href="halaman utama.html">✧ Kembali✧</a>
+</div>
+
+<footer>
+    Enchanted Library · Where every story holds a little magic
+</footer>
+
+<script>
+
+const cerita = [
+    {
+        judul: "Kelinci yang Sombong",
+        gambar: "kelinci1.jpg",
+        isi: `Di sebuah hutan yang indah, hiduplah seekor kelinci yang
+        terkenal sangat cepat berlari. Ia sering membanggakan
+        kecepatannya kepada hewan-hewan lain. Kelinci merasa
+        tidak ada satu pun hewan yang mampu menandinginya,
+        sehingga ia selalu meremehkan mereka yang bergerak lambat.`
+    },
+
+    {
+        judul: "Tantangan dari Kura-Kura",
+        gambar: "kelinci2.jpg",
+        isi: `Suatu hari, kelinci bertemu dengan seekor kura-kura
+        yang berjalan perlahan. Kelinci tertawa melihat langkah
+        kura-kura yang begitu lambat. Namun, kura-kura tidak
+        marah. Ia justru mengajak kelinci untuk berlomba
+        menuju pohon besar di ujung jalan hutan.`
+    },
+
+    {
+        judul: "Perlombaan Dimulai",
+        gambar: "kelinci3.jpg",
+        isi: `Semua hewan berkumpul untuk menyaksikan perlombaan.
+        Ketika perlombaan dimulai, kelinci langsung berlari
+        dengan sangat cepat meninggalkan kura-kura jauh
+        di belakang. Kura-kura tetap berjalan perlahan,
+        dengan langkah yang teratur dan penuh semangat.`
+    },
+
+    {
+        judul: "Kelinci Beristirahat",
+        gambar: "kelinci4.jpg",
+        isi: `Kelinci melihat ke belakang dan tidak menemukan
+        kura-kura di dekatnya. Ia merasa sudah pasti menang.
+        Karena terlalu percaya diri, kelinci memutuskan
+        untuk beristirahat di bawah pohon yang rindang.
+        Tak lama kemudian, ia tertidur dengan nyenyak.`
+    },
+
+    {
+        judul: "Kura-Kura Terus Melangkah",
+        gambar: "kelinci5.jpg",
+        isi: `Sementara kelinci tertidur, kura-kura terus berjalan.
+        Ia tidak berhenti meskipun langkahnya kecil dan
+        perjalanan terasa panjang. Perlahan, kura-kura
+        melewati tempat kelinci beristirahat dan semakin
+        dekat menuju garis akhir perlombaan.`
+    },
+
+    {
+        judul: "Kelinci Terbangun",
+        gambar: "kelinci6.jpg",
+        isi: `Kelinci akhirnya terbangun dari tidurnya. Ia terkejut
+        ketika melihat kura-kura sudah hampir mencapai
+        garis akhir. Kelinci segera berlari secepat mungkin,
+        tetapi semuanya sudah terlambat. Kura-kura telah
+        mencapai garis akhir lebih dahulu dan memenangkan perlombaan.`,
+        moral: `Jangan meremehkan orang lain dan jangan mudah
+        merasa puas. Ketekunan, kesabaran, dan usaha yang
+        konsisten dapat membawa kita menuju keberhasilan.`
+    }
+];
+
+let posisi = 0;
+let arahTerakhir = 1;
+
+function tampilkan() {
+
+    const data = cerita[posisi];
+
+    document.getElementById("nomor").textContent =
+        "HALAMAN " + (posisi + 1);
+
+    document.getElementById("judul").textContent = data.judul;
+
+    document.getElementById("gambar").src = data.gambar;
+
+    document.getElementById("isi").innerHTML = data.isi;
+
+    if (data.moral) {
+        document.getElementById("isi").innerHTML +=
+            `<div class="moral">${data.moral}</div>`;
+    }
+
+    document.getElementById("indikator").textContent =
+        (posisi + 1) + " / " + cerita.length;
+
+    const tombol = document.querySelectorAll(".navigasi button");
+
+    tombol[0].disabled = posisi === 0;
+    tombol[1].disabled = posisi === cerita.length - 1;
+
+    /* ANIMASI TRANSISI */
+
+    const halaman = document.getElementById("halaman");
+
+    halaman.classList.remove("animasi-kanan", "animasi-kiri");
+
+    halaman.style.animation = "none";
+
+    void halaman.offsetHeight;
+
+    halaman.style.animation = "";
+
+    if (arahTerakhir > 0) {
+        halaman.classList.add("animasi-kanan");
+    } else {
+        halaman.classList.add("animasi-kiri");
+    }
+
+}
+
+function berikutnya() {
+
+    if (posisi < cerita.length - 1) {
+        arahTerakhir = 1;
+        posisi++;
+        tampilkan();
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+function sebelumnya() {
+
+    if (posisi > 0) {
+        arahTerakhir = -1;
+        posisi--;
+        tampilkan();
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+/* PARTIKEL CAHAYA */
+
+const wadah = document.getElementById("partikel");
+
+for (let i = 0; i < 35; i++) {
+
+    const titik = document.createElement("div");
+
+    titik.className = "partikel";
+
+    titik.style.left = Math.random() * 100 + "%";
+    titik.style.animationDuration = (5 + Math.random() * 8) + "s";
+    titik.style.animationDelay = Math.random() * 8 + "s";
+    titik.style.width = (2 + Math.random() * 3) + "px";
+    titik.style.height = titik.style.width;
+
+    wadah.appendChild(titik);
+
+}
+
+tampilkan();
+
+</script>
+
+<!-- MUSIK LATAR AUTOPLAY DAN LOOP -->
+<audio id="musikLatar" autoplay loop preload="auto">
+    <source src="kelinci.m4a" type="audio/mpeg">
+</audio>
+
+<script>
+const musikLatar = document.getElementById("musikLatar");
+
+musikLatar.play().catch(() => {
+    const mulaiMusik = () => {
+        musikLatar.play().catch(() => {});
+        document.removeEventListener("click", mulaiMusik);
+        document.removeEventListener("keydown", mulaiMusik);
+    };
+
+    document.addEventListener("click", mulaiMusik);
+    document.addEventListener("keydown", mulaiMusik);
+});
+</script>
+
+</body>
+</html>
+
+
+

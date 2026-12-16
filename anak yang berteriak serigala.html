@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anak yang Berteriak Serigala | Enchanted Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: #eee6d5;
+    font-family: 'Cormorant Garamond', serif;
+    background:
+    linear-gradient(rgba(12,24,17,0.82), rgba(12,24,17,0.94)),
+    url('halaman utama.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* PARTIKEL */
+#partikel {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 55px 20px 25px;
+    position: relative;
+    z-index: 1;
+    animation: headerMasuk 1.3s ease both;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #c8a96b;
+    letter-spacing: 3px;
+    animation: glowJudul 4s ease-in-out infinite;
+}
+
+header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #e2c58a;
+    font-weight: 400;
+    animation: fadeTurun 1.3s ease 0.3s both;
+}
+
+header p {
+    font-size: 20px;
+    color: #eee6d5;
+    animation: fadeTurun 1.3s ease 0.5s both;
+}
+
+.garis {
+    width: 120px;
+    height: 1px;
+    background: #c8a96b;
+    margin: 20px auto;
+    animation: garisMelebar 1.5s ease both;
+}
+
+/* BUKU */
+.buku {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+    animation: bukuMasuk 1.2s ease both;
+}
+
+.halaman {
+    background: rgba(18, 38, 27, 0.78);
+    border: 1px solid rgba(200,169,107,0.55);
+    border-radius: 18px;
+    padding: 35px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+    animation: muncul 0.8s ease both;
+    transition: box-shadow 0.5s ease;
+}
+
+.halaman:hover {
+    box-shadow: 0 10px 45px rgba(200,169,107,0.13);
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes halamanBerubah {
+    0% {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes halamanMundur {
+    0% {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes headerMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bukuMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeTurun {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes garisMelebar {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 120px;
+        opacity: 1;
+    }
+}
+
+@keyframes glowJudul {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(200,169,107,0.2);
+    }
+    50% {
+        text-shadow: 0 0 18px rgba(200,169,107,0.45);
+    }
+}
+
+.nomor {
+    text-align: center;
+    color: #c8a96b;
+    letter-spacing: 3px;
+    font-size: 18px;
+    animation: fadeTurun 0.8s ease both;
+}
+
+h2#judul {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #e2c58a;
+    font-weight: 500;
+    animation: fadeTurun 0.8s ease both;
+}
+
+/* GAMBAR */
+img.ilustrasi {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(200,169,107,0.4);
+    border-radius: 12px;
+    margin: 25px auto;
+    animation: gambarMasuk 1s ease both;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+img.ilustrasi:hover {
+    transform: scale(1.025);
+    box-shadow: 0 0 25px rgba(200,169,107,0.2);
+}
+
+@keyframes gambarMasuk {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ISI CERITA */
+.isi {
+    font-size: 23px;
+    line-height: 1.8;
+    text-align: justify;
+    animation: teksMasuk 1s ease both;
+}
+
+@keyframes teksMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MORAL */
+.moral {
+    text-align: center;
+    font-size: 23px;
+    font-style: italic;
+    color: #e2c58a;
+    margin-top: 30px;
+    animation: moralMasuk 1.2s ease both, glowMoral 4s ease-in-out infinite 1.2s;
+}
+
+@keyframes moralMasuk {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes glowMoral {
+    0%, 100% {
+        text-shadow: 0 0 4px rgba(226,197,138,0.2);
+    }
+    50% {
+        text-shadow: 0 0 15px rgba(226,197,138,0.45);
+    }
+}
+
+/* NAVIGASI */
+.navigasi {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 30px;
+    animation: fadeTurun 1s ease both;
+}
+
+button {
+    padding: 12px 25px;
+    border: 1px solid #c8a96b;
+    background: rgba(12,24,17,0.8);
+    color: #e2c58a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.35s ease;
+}
+
+button:hover:not(:disabled) {
+    background: #c8a96b;
+    color: #142218;
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px rgba(200,169,107,0.3);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#indikator {
+    text-align: center;
+    color: #c8a96b;
+    font-size: 18px;
+    margin-top: 20px;
+    animation: fadeTurun 0.8s ease both;
+}
+
+/* KEMBALI */
+.kembali {
+    text-align: center;
+    margin: 35px 0;
+    animation: fadeTurun 1.2s ease both;
+}
+
+.kembali a {
+    display: inline-block;
+    color: #e2c58a;
+    text-decoration: none;
+    font-size: 22px;
+    transition: 0.4s;
+}
+
+.kembali a:hover {
+    color: #fff0c8;
+    transform: translateY(-3px);
+    text-shadow: 0 0 12px rgba(226,197,138,0.4);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #c8a96b;
+    font-size: 18px;
+    animation: fadeTurun 1.5s ease both;
+}
+
+/* PARTIKEL EMAS */
+.partikel-kecil {
+    position: absolute;
+    background: #c8a96b;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: naik linear infinite;
+    box-shadow: 0 0 8px rgba(200,169,107,0.5);
+}
+
+@keyframes naik {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.5;
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1);
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    header h2 {
+        font-size: 23px;
+    }
+
+    .halaman {
+        padding: 22px;
+    }
+
+    h2#judul {
+        font-size: 26px;
+    }
+
+    .isi {
+        font-size: 20px;
+    }
+
+    .moral {
+        font-size: 20px;
+    }
+
+    .navigasi button {
+        padding: 10px 15px;
+        font-size: 18px;
+    }
+}
+
+/* PENGURANGAN GERAK UNTUK PENGATURAN AKSESIBILITAS */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="partikel"></div>
+
+<header>
+    <h1>Enchanted Library</h1>
+    <div class="garis"></div>
+    <h2>Anak yang Berteriak Serigala</h2>
+    <p>Sebuah kisah tentang kejujuran dan kepercayaan</p>
+</header>
+
+<div class="buku">
+    <div class="halaman" id="halaman">
+        <div class="nomor" id="nomor"></div>
+        <h2 id="judul"></h2>
+        <img class="ilustrasi" id="gambar" src="anak berteriak serigala 1.jpg" alt="Ilustrasi cerita">
+        <div class="isi" id="isi"></div>
+        <div class="moral" id="moral"></div>
+
+        <div class="navigasi">
+            <button id="btnSebelumnya" onclick="sebelumnya()">← Sebelumnya</button>
+            <button id="btnBerikutnya" onclick="berikutnya()">Berikutnya →</button>
+        </div>
+
+        <div id="indikator"></div>
+    </div>
+
+    <div class="kembali">
+        <a href="halaman utama.html">✧ Kembali ✧</a>
+    </div>
+</div>
+
+<footer>
+    Enchanted Library · Where every story holds a little magic
+</footer>
+
+<script>
+const cerita = [
+{
+judul: "Seorang Penggembala Muda",
+gambar: "serigala1.jpg",
+isi: "Di sebuah desa yang tenang, hiduplah seorang anak laki-laki yang bertugas menjaga sekumpulan domba di padang rumput. Setiap hari, ia duduk sendirian di atas bukit sambil mengawasi domba-dombanya. Karena merasa bosan, ia mulai mencari sesuatu yang bisa menghiburnya."
+},
+{
+judul: "Serigala! Serigala!",
+gambar: "serigala2.jpg",
+isi: "Suatu hari, anak itu mendapat ide untuk mengerjai penduduk desa. Ia berdiri di atas bukit dan berteriak sekeras-kerasnya, “Serigala! Serigala! Tolong, ada serigala!” Penduduk desa yang mendengar teriakannya segera berlari membawa alat untuk menolongnya."
+},
+{
+judul: "Tawa dan Kebohongan",
+gambar: "serigala3.jpg",
+isi: "Namun, ketika penduduk desa tiba, mereka tidak menemukan serigala sedikit pun. Anak itu justru tertawa terbahak-bahak melihat mereka. “Aku hanya bercanda!” katanya. Penduduk desa merasa kesal, lalu kembali ke rumah masing-masing."
+},
+{
+judul: "Kebohongan Kedua",
+gambar: "serigala4.jpg",
+isi: "Beberapa hari kemudian, anak itu kembali melakukan hal yang sama. Ia berteriak, “Serigala! Serigala! Domba-dombaku akan dimakan!” Penduduk desa kembali bergegas menuju bukit. Tetapi sekali lagi, mereka mendapati bahwa anak itu hanya berbohong. Mereka pun kecewa dan memperingatkannya agar tidak mengulangi perbuatannya."
+},
+{
+judul: "Serigala yang Sungguh Datang",
+gambar: "serigala5.jpg",
+isi: "Suatu sore, seekor serigala benar-benar muncul di padang rumput. Serigala itu mendekati domba-domba. Anak penggembala panik dan berteriak meminta pertolongan. “Serigala! Serigala! Kali ini sungguh ada serigala!” Namun, penduduk desa tidak lagi percaya dan mengira ia sedang bercanda seperti sebelumnya."
+},
+{
+judul: "Pelajaran Berharga",
+gambar: "serigala6.jpg",
+isi: "Anak itu akhirnya menyadari bahwa kebohongannya telah membuat orang-orang kehilangan kepercayaan kepadanya. Ia menyesal dan berjanji untuk tidak berbohong lagi. Sejak saat itu, ia belajar bahwa kejujuran adalah hal yang sangat berharga.",
+moral: "“Sekali kepercayaan hilang, tidak mudah untuk mendapatkannya kembali. Selalu berkata jujur.”"
+}
+];
+
+let posisi = 0;
+
+function tampilkan(arah = "maju") {
+    const data = cerita[posisi];
+
+    document.getElementById("nomor").textContent =
+        "HALAMAN " + (posisi + 1);
+
+    document.getElementById("judul").textContent = data.judul;
+    document.getElementById("gambar").src = data.gambar;
+    document.getElementById("gambar").alt = "Ilustrasi " + data.judul;
+    document.getElementById("isi").textContent = data.isi;
+    document.getElementById("moral").textContent = data.moral || "";
+
+    document.getElementById("indikator").textContent =
+        (posisi + 1) + " / " + cerita.length;
+
+    document.getElementById("btnSebelumnya").disabled =
+        posisi === 0;
+
+    document.getElementById("btnBerikutnya").disabled =
+        posisi === cerita.length - 1;
+
+    // MEMULAI ULANG ANIMASI SAAT GANTI HALAMAN
+    const halaman = document.getElementById("halaman");
+
+    halaman.style.animation = "none";
+    halaman.offsetHeight;
+
+    halaman.style.animation =
+        arah === "mundur"
+        ? "halamanMundur 0.65s ease both"
+        : "halamanBerubah 0.65s ease both";
+
+    const nomor = document.getElementById("nomor");
+    const judul = document.getElementById("judul");
+    const gambar = document.getElementById("gambar");
+    const isi = document.getElementById("isi");
+    const moral = document.getElementById("moral");
+    const indikator = document.getElementById("indikator");
+
+    [nomor, judul, gambar, isi, moral, indikator].forEach(el => {
+        el.style.animation = "none";
+        el.offsetHeight;
+    });
+
+    nomor.style.animation = "fadeTurun 0.6s ease both";
+    judul.style.animation = "fadeTurun 0.7s ease 0.1s both";
+    gambar.style.animation = "gambarMasuk 0.9s ease 0.2s both";
+    isi.style.animation = "teksMasuk 0.9s ease 0.3s both";
+
+    if (data.moral) {
+        moral.style.animation =
+            "moralMasuk 1.2s ease 0.5s both, glowMoral 4s ease-in-out infinite 1.7s";
+    }
+
+    indikator.style.animation = "fadeTurun 0.7s ease 0.4s both";
+}
+
+function berikutnya() {
+    if (posisi < cerita.length - 1) {
+        posisi++;
+        tampilkan("maju");
+    }
+}
+
+function sebelumnya() {
+    if (posisi > 0) {
+        posisi--;
+        tampilkan("mundur");
+    }
+}
+
+tampilkan();
+
+// PARTIKEL
+for (let i = 0; i < 40; i++) {
+    const partikel = document.createElement("div");
+    partikel.className = "partikel-kecil";
+
+    partikel.style.left = Math.random() * 100 + "%";
+    partikel.style.width = Math.random() * 4 + 2 + "px";
+    partikel.style.height = partikel.style.width;
+    partikel.style.animationDuration = Math.random() * 10 + 8 + "s";
+    partikel.style.animationDelay = Math.random() * 10 + "s";
+
+    document.getElementById("partikel").appendChild(partikel);
+}
+</script>
+
+<!-- MUSIK LATAR AUTOPLAY -->
+<audio id="musikLatar" autoplay loop preload="auto">
+    <source src="anak.m4a" type="audio/mpeg">
+</audio>
+
+<script>
+const musikLatar = document.getElementById("musikLatar");
+
+musikLatar.play().catch(() => {
+    const mulaiMusik = () => {
+        musikLatar.play().catch(() => {});
+        document.removeEventListener("click", mulaiMusik);
+        document.removeEventListener("keydown", mulaiMusik);
+    };
+
+    document.addEventListener("click", mulaiMusik);
+    document.addEventListener("keydown", mulaiMusik);
+});
+</script>
+
+</body>
+</html>

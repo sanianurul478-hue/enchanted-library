@@ -1,0 +1,430 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun | Enchanted Library</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+
+            background:
+                linear-gradient(rgba(12,24,17,0.82), rgba(12,24,17,0.94)),
+                url('halaman utama.png');
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            font-family: 'Cormorant Garamond', serif;
+            color: #eee6d5;
+
+            opacity: 0;
+            animation: forestAppear 1.2s ease forwards;
+        }
+
+        /* ANIMASI BACKGROUND */
+        @keyframes forestAppear {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* KARTU PENDAFTARAN */
+        .register-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 35px;
+
+            background: rgba(18, 39, 27, 0.82);
+            backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(200,169,107,0.45);
+            border-radius: 20px;
+
+            box-shadow:
+                0 0 30px rgba(0,0,0,0.4),
+                0 0 15px rgba(200,169,107,0.08);
+
+            text-align: center;
+
+            opacity: 0;
+            animation: cardAppear 1.2s ease 0.4s forwards;
+        }
+
+        @keyframes cardAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.90);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* JUDUL */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #e2c58a;
+            margin-bottom: 8px;
+
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from {
+                text-shadow: 0 0 5px rgba(226,197,138,0.15);
+            }
+
+            to {
+                text-shadow: 0 0 16px rgba(226,197,138,0.45);
+            }
+        }
+
+        .subtitle {
+            font-size: 19px;
+            color: #d6c8a7;
+            margin-bottom: 25px;
+        }
+
+        /* INPUT */
+        .input-group {
+            margin-bottom: 18px;
+            text-align: left;
+
+            opacity: 0;
+            animation: inputAppear 0.7s ease forwards;
+        }
+
+        .input-group:nth-of-type(1) {
+            animation-delay: 0.8s;
+        }
+
+        .input-group:nth-of-type(2) {
+            animation-delay: 1s;
+        }
+
+        .input-group:nth-of-type(3) {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes inputAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 18px;
+            color: #e2c58a;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 15px;
+
+            background: rgba(5,15,10,0.55);
+            border: 1px solid rgba(200,169,107,0.35);
+            border-radius: 10px;
+
+            outline: none;
+            color: #eee6d5;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+
+            transition: 0.4s;
+        }
+
+        input::placeholder {
+            color: rgba(238,230,213,0.45);
+        }
+
+        input:focus {
+            border-color: #e2c58a;
+            box-shadow: 0 0 15px rgba(200,169,107,0.18);
+            transform: scale(1.02);
+        }
+
+        /* TOMBOL */
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: linear-gradient(135deg, #c8a96b, #e2c58a, #b18b50);
+
+            color: #17271c;
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: all 0.4s ease;
+
+            opacity: 0;
+            animation: buttonAppear 1s ease 1.5s forwards;
+        }
+
+        @keyframes buttonAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 22px rgba(226,197,138,0.35);
+            filter: brightness(1.08);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        /* LINK LOGIN */
+        .login-link {
+            margin-top: 22px;
+            font-size: 18px;
+
+            opacity: 0;
+            animation: linkAppear 1s ease 1.7s forwards;
+        }
+
+        @keyframes linkAppear {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .login-link a {
+            color: #e2c58a;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .login-link a:hover {
+            text-shadow: 0 0 10px rgba(226,197,138,0.6);
+            color: #fff0cc;
+        }
+
+        /* PESAN */
+        #pesan {
+            margin-top: 18px;
+            font-size: 18px;
+            color: #e2c58a;
+        }
+
+        /* CAHAYA EMAS */
+        .magic-light {
+            position: fixed;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            pointer-events: none;
+            z-index: 9999;
+
+            background: linear-gradient(
+                110deg,
+                transparent 20%,
+                rgba(226,197,138,0.18) 50%,
+                transparent 80%
+            );
+
+            transform: translateX(-120%);
+            animation: goldenSweep 1.5s ease-in-out 0.3s forwards;
+        }
+
+        @keyframes goldenSweep {
+            to {
+                transform: translateX(120%);
+            }
+        }
+
+        /* PARTIKEL */
+        .particle {
+            position: fixed;
+
+            width: 4px;
+            height: 4px;
+
+            background: #e2c58a;
+            border-radius: 50%;
+
+            box-shadow: 0 0 8px #e2c58a;
+
+            pointer-events: none;
+            z-index: 0;
+
+            animation: particleFloat 6s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.8;
+            }
+
+            80% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+
+        /* AGAR CARD DI ATAS PARTIKEL */
+        .register-card {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 30px 22px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="magic-light"></div>
+
+    <div class="register-card">
+
+        <h1>Enchanted Library</h1>
+
+        <p class="subtitle">Create Your Account</p>
+
+        <form id="formDaftar">
+
+            <div class="input-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama"
+                       placeholder="Masukkan nama lengkap"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username"
+                       placeholder="Buat username"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                       placeholder="Buat password"
+                       required>
+            </div>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p id="pesan"></p>
+
+        <div class="login-link">
+            Sudah punya akun?
+            <a href="menu login.html">Login</a>
+        </div>
+
+    </div>
+
+    <script>
+
+        /* PARTIKEL EMAS */
+        for (let i = 0; i < 35; i++) {
+
+            const particle = document.createElement("div");
+            particle.className = "particle";
+
+            particle.style.left = Math.random() * 100 + "vw";
+            particle.style.animationDuration =
+                (3 + Math.random() * 5) + "s";
+
+            particle.style.animationDelay =
+                Math.random() * 5 + "s";
+
+            particle.style.opacity = Math.random();
+
+            document.body.appendChild(particle);
+        }
+
+        /* FUNGSI PENDAFTARAN */
+        document.getElementById("formDaftar")
+        .addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            const nama = document.getElementById("nama").value;
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            const pesan = document.getElementById("pesan");
+
+            localStorage.setItem("simpanNama", nama);
+            localStorage.setItem("simpanUsername", username);
+            localStorage.setItem("simpanPassword", password);
+
+            pesan.innerHTML = "✨ Akun berhasil dibuat! ✨";
+
+            setTimeout(function() {
+                window.location.href = "menu login.html";
+            }, 2000);
+
+        });
+
+    </script>
+
+</body>
+</html>
